@@ -1071,7 +1071,7 @@ function renderInsightsTab() {
           <div class="insight-bullet-icon"></div>
           <div class="insight-bullet-content">
             <h4>Beban Kapasitas Rumah Sakit</h4>
-            <p>Rata-rata okupansi Anda sebesar <strong>${meanOcc.toFixed(1)}%</strong>. Standar aman internasional untuk occupancy rate optimal adalah 80%–85%.</p>
+            <p>Rata-rata okupansi Anda sebesar <strong>${meanOcc.toFixed(1)}%</strong>. Standar aman internasional untuk occupancy rate optimal adalah 60%–85%.</p>
           </div>
         </div>
         
