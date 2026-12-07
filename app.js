@@ -1052,7 +1052,7 @@ function renderInsightsTab() {
   }
 
   const highDaysCount = dates.filter(d => d.Kategori === 'Tinggi').length;
-  const highPercent = ((highDaysCount / n) * 100).toFixed(0);
+  const highPercent = n > 0 ? ((highDaysCount / n) * 100).toFixed(2).replace('.', ',') : '0,00';
 
   container.innerHTML = `
     <div class="insight-card">
@@ -1071,7 +1071,7 @@ function renderInsightsTab() {
           <div class="insight-bullet-icon"></div>
           <div class="insight-bullet-content">
             <h4>Beban Kapasitas Rumah Sakit</h4>
-            <p>Rata-rata okupansi Anda sebesar <strong>${meanOcc.toFixed(1)}%</strong>. Standar aman internasional untuk occupancy rate optimal adalah 60%–85%.</p>
+            <p>Rata-rata okupansi Anda sebesar <strong>${meanOcc.toFixed(1)}%</strong>. Rentang acuan Depkes RI untuk BOR ideal adalah 60%–85%.</p>
           </div>
         </div>
         
@@ -1079,7 +1079,7 @@ function renderInsightsTab() {
           <div class="insight-bullet-icon"></div>
           <div class="insight-bullet-content">
             <h4>Titik Puncak Tekanan</h4>
-            <p>Okupansi tertinggi tercapai pada tanggal <strong>${maxOccDay ? maxOccDay.Tanggal : '-'}</strong> sebesar <strong>${maxOcc.toFixed(1)}%</strong>. Sebanyak ${highDaysCount} dari ${n} titik (${highPercent}%) berada dalam status kritis okupansi tinggi (&gt;85%).</p>
+            <p>Okupansi tertinggi tercapai pada tanggal <strong>${maxOccDay ? maxOccDay.Tanggal : '-'}</strong> sebesar <strong>${maxOcc.toFixed(1)}%</strong>. Sebanyak ${highDaysCount} dari ${n} titik (${highPercent}%) berada dalam kategori Tinggi (&gt;85%).</p>
           </div>
         </div>
       </div>
